@@ -1,0 +1,49 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+application-local.yml
+application-*.local.yml
+application-secret.yml
+
+# Java / Maven build output
+target/
+build/
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+
+# Runtime logs and generated files
+*.log
+logs/
+file/log/
+uploads/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# VS Code
+.vscode/
+
+# Eclipse / STS
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# Maven wrapper downloaded binary
+.mvn/wrapper/maven-wrapper.jar
