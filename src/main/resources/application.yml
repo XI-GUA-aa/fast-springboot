@@ -23,9 +23,10 @@ spring:
 
 ## ????
 server:
-  prot: 8080
+  port: 8080
   ## ??????
-  context-path: /
+  servlet:
+    context-path: /
 
 
 
