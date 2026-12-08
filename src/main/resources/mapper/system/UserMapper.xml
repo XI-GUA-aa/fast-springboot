@@ -20,6 +20,11 @@
         select user_id,user_name,sex,avatar,password,create_time
         from user
         where user_name = #{userName}
- </select>
+    </select>
+    <select id="selectUserById" resultMap="UserResult" parameterType="Long">
+        select user_id,user_name,sex,avatar,password,create_time
+        from user
+        where user_id = #{userId}
+    </select>
 
 </mapper>

@@ -3,6 +3,7 @@ package com.fast.system.controller;
 import com.fast.system.domain.AjaxResult;
 import com.fast.system.domain.User;
 import com.fast.system.service.IUserService;
+import com.fast.system.utils.SecurityUtils;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -33,4 +34,11 @@ public class IndexController extends BaseController {
         }
         return success(user);
     }
+
+    @GetMapping("/text")
+    public AjaxResult text(){
+
+        return success(SecurityUtils.getUserId());
+    }
+
 }

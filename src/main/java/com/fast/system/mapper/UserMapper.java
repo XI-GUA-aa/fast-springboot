@@ -2,6 +2,7 @@ package com.fast.system.mapper;
 
 import com.fast.system.domain.User;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * 用户Mapper
@@ -12,6 +13,7 @@ public interface UserMapper {
     /**
      * 根据用户名查询用户
      */
-    public User selectUserByUserName(String userName);
+    public User selectUserByUserName(@Param("userName") String userName);
 
+    User selectUserById(Long userId);
 }

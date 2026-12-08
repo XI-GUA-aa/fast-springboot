@@ -8,4 +8,11 @@ import com.fast.system.domain.User;
  */
 public interface IUserService {
     public User selectUserByUserName(String userName);
+
+    /**
+     * 通过用户ID查询用户信息
+     * @param userId
+     * @return
+     */
+    User selectUserById(Long userId);
 }

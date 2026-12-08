@@ -26,4 +26,9 @@ public class userServiceImpl implements IUserService {
     public User selectUserByUserName(String userName) {
         return userMapper.selectUserByUserName(userName);
     }
+
+    @Override
+    public User selectUserById(Long userId) {
+        return userMapper.selectUserById(userId);
+    }
 }
