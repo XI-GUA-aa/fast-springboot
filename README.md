@@ -1,33 +1,25 @@
-# fast-springboot
+# Fast 全栈项目
 
-Spring Boot backend project for the 多角色权限通用系统.
+本仓库包含 Spring Boot 后端和 Vue 前端，两个项目分别放在同级目录。
 
-## Requirements
+```text
+fast/
+├── springboot/    Spring Boot 后端
+└── vue/           Vue 前端
+```
 
-- JDK 21
-- MySQL
-- IntelliJ IDEA or Maven
+## 启动后端
 
-## Database setup
+先阅读 [后端启动说明](springboot/README.md)，在 IntelliJ IDEA 的运行配置中设置 `springboot/.env.example` 中的环境变量，然后启动 `SpringbootApplication`。
 
-Create a MySQL database named fast. The application reads the database URL, username, and password from environment variables.
+## 启动前端
 
-The .env.example file is a template. Spring Boot does not load .env files automatically, so copy its values into IntelliJ IDEA:
+在终端执行：
 
-1. Open Run > Edit Configurations.
-2. Select the SpringbootApplication run configuration.
-3. Add DB_URL, DB_USERNAME, and DB_PASSWORD under Environment variables.
-4. Save and run the application.
+```powershell
+cd vue
+npm install
+npm run dev
+```
 
-Do not commit a real .env file or database password.
-
-## Run from PowerShell
-
-~~~powershell
-$env:DB_URL = 'jdbc:mysql://localhost:3306/fast?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8'
-$env:DB_USERNAME = 'root'
-$env:DB_PASSWORD = 'your-local-mysql-password'
-.\mvnw.cmd spring-boot:run
-~~~
-
-The application uses port 8080 by default. Create the fast database before starting it.
+前端依赖目录 `node_modules` 和构建目录 `dist` 不需要提交。

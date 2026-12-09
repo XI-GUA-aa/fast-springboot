@@ -55,6 +55,7 @@
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
             <scope>test</scope>
         </dependency>
+
         <dependency>
             <groupId>org.mybatis.spring.boot</groupId>
             <artifactId>mybatis-spring-boot-starter-test</artifactId>
@@ -73,6 +74,57 @@
             <groupId>com.github.pagehelper</groupId>
             <artifactId>pagehelper-spring-boot-starter</artifactId>
             <version>4.0.0</version>
+        </dependency>
+
+        <!--
+            JWT（JSON Web Token）是一种用于身份验证的令牌技术
+            工作原理：
+            1. 用户登录成功后，服务器生成一个 JWT 令牌
+            2. 令牌中包含用户信息（如用户 ID、角色）
+            3. 客户端保存令牌，每次请求时在 HTTP 头中携带
+            4. 服务器验证令牌的有效性，无需查数据库
+            -->
+
+        <!--
+        JWT API 接口
+        包含创建和解析 JWT 的核心接口和抽象类
+        -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.11.5</version>
+        </dependency>
+
+        <!--
+        JWT 实现
+        包含 JWT 的具体实现，如签名算法、验证逻辑等
+        -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.11.5</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!--
+        JWT Jackson 支持
+        用于 JWT 与 JSON 的序列化和反序列化
+        -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.11.5</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Spring Security 安全认证 -->
+        <!--
+        Spring Security 是 Spring 提供的安全框架。
+        主要功能：身份认证（验证用户是谁）和接口授权等。
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
     </dependencies>
 
