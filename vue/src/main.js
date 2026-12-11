@@ -8,6 +8,9 @@ import zhCn from "element-plus/es/locale/lang/zh-cn";
 import './permission.js'
 import App from './App.vue'
 import router from './router'
+import store from './stores'
+
+
 
 const app = createApp(App)
 
@@ -15,6 +18,8 @@ app.use(createPinia())
 app.use(router)
 
 app.use(ElementPlus)
+
+app.use(store)
 
 app.use(ElementPlus,{
     //本地化哦欸之

@@ -18,14 +18,15 @@ export const constantRouters = [
     ],
   },
   {
-    path:'/login',
+    path: '/login',
     component: () => import('@/views/login.vue'),
-    hidden  },
+    hidden: true,
+  },
   {
-    path:'/register',
-    component: ()=>import('@/views/register'),
-    hidden:true
-  }
+    path: '/register',
+    component: () => import('@/views/register.vue'),
+    hidden: true,
+  },
 ]
 
 // 创建路由器实例
