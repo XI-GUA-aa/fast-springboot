@@ -13,6 +13,7 @@
         <result property="password" column="password"/>
         <result property="createTime" column="create_time"/>
     </resultMap>
+
     <!--
     select:定义查询语句
     -->
@@ -26,5 +27,23 @@
         from user
         where user_id = #{userId}
     </select>
+    <!--新增用户-->
+    <insert id="insertUser" parameterType="User">
+        insert into user
+        <trim prefix = "(" suffix = ")" suffixOverrides = "," >
+            <if test="userId != null">user_id,</if>
+            <if test="userName != null and userName != ''">user_name,</if>
+            <if test="sex != null">sex,</if>
+            <if test="avatar != null and avatar != ''">avatar,</if>if>
+            <if test="password != null and password !=''">password,</if>
+
+        </trim>
+        <trim prefix = "values (" suffix = ")" suffixOverrides = "," >
+            <if test="userId != null">#{userId},</if>
+            <if test="userName != null and userName != ''">#{userName},</if>
+            <if test="sex != null">#{sex},</if>
+            <if test="avatar != null and avatar != ''">#{avatar},</if>
+
+    </insert>
 
 </mapper>

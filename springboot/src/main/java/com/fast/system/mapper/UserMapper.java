@@ -16,4 +16,11 @@ public interface UserMapper {
     public User selectUserByUserName(@Param("userName") String userName);
 
     User selectUserById(Long userId);
+
+    /**
+     * 新增用户 return的是是否成功
+     * @param user
+     * @return
+     */
+    int insertUser(User user);
 }

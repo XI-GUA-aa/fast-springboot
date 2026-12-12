@@ -51,7 +51,7 @@ public class SecurityConfig {
 
                 // 配置接口访问权限
                 .authorizeHttpRequests(request -> request
-                        .requestMatchers("/login", "/register").permitAll()
+                        .requestMatchers("/login", "/register","/profile/**").permitAll()
                         .anyRequest().authenticated())
 
                 // 配置退出登录接口

@@ -15,4 +15,6 @@ public interface IUserService {
      * @return
      */
     User selectUserById(Long userId);
+
+    boolean registerUser(User newUser);
 }

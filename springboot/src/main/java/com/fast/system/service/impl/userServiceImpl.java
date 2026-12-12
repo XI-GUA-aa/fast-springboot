@@ -31,4 +31,21 @@ public class userServiceImpl implements IUserService {
     public User selectUserById(Long userId) {
         return userMapper.selectUserById(userId);
     }
+
+    /**
+     * 注册用户
+     * @param newUser
+     * @return
+     */
+    @Override
+    public boolean registerUser(User newUser) {
+        //根据用户名查询用户信息
+        User user = userMapper.selectUserByUserName(newUser.getUserName());
+        if (user != null) {
+            throw new RuntimeException("用户名已存在，请更换用户名之后再注册");
+        }
+        return userMapper.insertUser(newUser) > 0;
+
+     //   return userMapper.insertUser(newUser) > 0;
+    }
 }
