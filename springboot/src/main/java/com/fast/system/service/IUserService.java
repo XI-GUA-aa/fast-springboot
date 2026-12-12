@@ -17,4 +17,12 @@ public interface IUserService {
     User selectUserById(Long userId);
 
     boolean registerUser(User newUser);
+
+    /**
+     * 更新用户头像
+     * @param userId
+     * @param avatar
+     * @return
+     */
+    int updateUserAvatar(long userId, String avatar);
 }

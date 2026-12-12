@@ -13,6 +13,13 @@
         <result property="password" column="password"/>
         <result property="createTime" column="create_time"/>
     </resultMap>
+    <!--更新用户头像-->
+    <update id="updateUserAvatar">
+        update user
+        set avatar = #{avatar}
+        where user_id = #{userId}
+
+    </update>
 
     <!--
     select:定义查询语句

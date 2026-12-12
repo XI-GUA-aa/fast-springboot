@@ -23,4 +23,12 @@ public interface UserMapper {
      * @return
      */
     int insertUser(User user);
+
+    /**
+     * 更新用户头像
+     * @param userId
+     * @param avatar
+     * @return
+     */
+    int updateUserAvatar(long userId, String avatar);
 }

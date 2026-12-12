@@ -17,6 +17,7 @@ export const constantRouters = [
       },
     ],
   },
+
   {
     path: '/login',
     component: () => import('@/views/login.vue'),
@@ -26,6 +27,23 @@ export const constantRouters = [
     path: '/register',
     component: () => import('@/views/register.vue'),
     hidden: true,
+  },
+  {
+    path:'/user',
+    component: Layout,
+    hidden:true,
+    children:[
+      {
+        path: 'profile',
+        component: () => import('@/views/system/user/profile'),
+        name:'Profile',
+        meta:{title:'个人中心'}
+
+      }
+    ]
+
+
+
   },
 ]
 

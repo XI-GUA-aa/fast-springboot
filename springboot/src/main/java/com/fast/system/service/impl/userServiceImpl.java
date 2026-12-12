@@ -48,4 +48,9 @@ public class userServiceImpl implements IUserService {
 
      //   return userMapper.insertUser(newUser) > 0;
     }
+
+    @Override
+    public int updateUserAvatar(long userId, String avatar) {
+        return userMapper.updateUserAvatar(userId, avatar);
+    }
 }
