@@ -20,6 +20,27 @@
         where user_id = #{userId}
 
     </update>
+    <update id="updateUser">
+        update user
+        <set>
+            <if test="userName != null and userName != ''">
+                user_name = #{userName},
+            </if>
+            <if test="sex != null and sex != ''">
+                sex = #{sex},
+            </if>
+            <if test="password != null and password != ''">
+                password = #{password},
+            </if>
+        </set>
+        where user_id = #{userId}
+    </update>
+    <!--重置密码-->
+    <update id="resetPwd" parameterType="User">
+        update user
+        set password = #{newPwd}
+        where user_id = #{userId}
+    </update>
 
     <!--
     select:定义查询语句

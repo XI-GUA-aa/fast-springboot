@@ -25,4 +25,19 @@ public interface IUserService {
      * @return
      */
     int updateUserAvatar(long userId, String avatar);
+
+    /**
+     * 修改用户信息
+     * @param user 用户信息
+     * @return 是否修改成功
+     */
+    int updateUser(User user);
+
+    /**
+     * 重置密码
+     * @param userId 用户ID
+     * @param newPwd 要修改成的密码
+     * @return 是否成功
+     */
+    int resetPwd(Long userId, String newPwd);
 }

@@ -14,6 +14,9 @@ import router from './router'
 //引入路由守卫
 import './permission'
 
+import VxeUIBase from 'vxe-pc-ui'
+import  'vxe-pc-ui/es/style.css'
+
 import SvgIcon from '@/components/SvgIcon'
 import 'virtual:svg-icons-register'
 
@@ -23,6 +26,7 @@ app.use(createPinia())
 app.use(router)
 app.use(ElementPlus)
 app.use(store)
+app.use(VxeUIBase)
 
 //遍历ElementPlus的所有图标, 并且全部注册
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
