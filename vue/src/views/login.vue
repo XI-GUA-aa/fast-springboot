@@ -8,8 +8,8 @@
         </div>
 
         <el-form :model="loginForm" ref="loginRef" :rules="rules">
-          <el-form-item prop="userName">
-            <el-input v-model="loginForm.userName" size="large" placeholder="请输入用户名"/>
+          <el-form-item prop="username">
+            <el-input v-model="loginForm.username" size="large" placeholder="请输入用户名"/>
           </el-form-item>
           <el-form-item prop="password">
             <el-input show-password v-model="loginForm.password" size="large" placeholder="请输入密码"/>
@@ -51,13 +51,13 @@ const loginRef = ref()
 
 //表单参数
 const loginForm = ref({
-  userName: null,
+  username: null,
   password: null
 })
 
 //表单校验
 const rules = ref({
-  userName: [
+  username: [
     { required: true, message: '请输入用户名', trigger: 'blur' }
   ],
   password: [

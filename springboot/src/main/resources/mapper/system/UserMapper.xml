@@ -62,7 +62,7 @@
             <if test="userId != null">user_id,</if>
             <if test="userName != null and userName != ''">user_name,</if>
             <if test="sex != null">sex,</if>
-            <if test="avatar != null and avatar != ''">avatar,</if>if>
+            <if test="avatar != null and avatar != ''">avatar,</if>
             <if test="password != null and password !=''">password,</if>
 
         </trim>
@@ -71,7 +71,8 @@
             <if test="userName != null and userName != ''">#{userName},</if>
             <if test="sex != null">#{sex},</if>
             <if test="avatar != null and avatar != ''">#{avatar},</if>
-
+            <if test="password != null and password != ''">#{password},</if>
+        </trim>
     </insert>
 
 </mapper>

@@ -1,65 +1,79 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import Layout from '@/views/layout/index.vue'
+import {createRouter, createWebHistory} from 'vue-router'
+//导入布局组件
+import Layout from '@/views/layout'
 
-// 无需登录即可访问的基础路由
+//路由配置
 export const constantRouters = [
   {
-    path: '/',
-    component: Layout,
-    // 访问根路径时跳转到首页路由
-    redirect: '/index',
-    children: [
-      {
-        path: 'index',
-        name: 'Index',
-        meta: { title: '首页' },
-        // 后续创建首页组件后，在这里添加 component
-      },
-    ],
-  },
-
-  {
     path: '/login',
-    component: () => import('@/views/login.vue'),
-    hidden: true,
+    component: () => import('@/views/login'),
+    hidden: true
   },
   {
     path: '/register',
-    component: () => import('@/views/register.vue'),
-    hidden: true,
+    component: () => import('@/views/register'),
+    hidden: true
   },
   {
-    path:'/user',
+    path: '/',
     component: Layout,
-    hidden:true,
-    children:[
+    //重定向到路由 'index'
+    redirect: 'index',
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/system/index'),
+        name: 'Index',
+        meta: {title: '首页'}
+      },
+    ]
+  },
+  {
+    path: '/system',
+    component: Layout,
+    children: [
+      {
+        path: 'user',
+        component: () => import('@/views/system/user/index'),
+      },
+      {
+        path: 'role',
+        component: () => import('@/views/system/role/index'),
+      },
+      {
+        path: 'menu',
+        component: () => import('@/views/system/menu/index'),
+      },
+    ]
+  },
+  {
+    path: '/user',
+    component: Layout,
+    hidden: true,
+    children: [
       {
         path: 'profile',
         component: () => import('@/views/system/user/profile'),
-        name:'Profile',
-        meta:{title:'个人中心'}
-
-      }
+        name: 'Profile',
+        meta: {title: '个人中心'}
+      },
     ]
-
-
-
   },
 ]
 
-// 创建路由器实例
+//创建路由器实例
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(),
   routes: constantRouters,
-
-  // 路由切换时恢复滚动位置；没有历史位置时回到页面顶部
   scrollBehavior(to, from, savedPosition) {
+    //滚动行为配置: 控台路由切换时的页面滚动位置
     if (savedPosition) {
+      //如果有保存的位置, 恢复到之前的位置
       return savedPosition
     }
-
-    return { top: 0 }
-  },
+    //否则滚动到顶部
+    return {top: 0}
+  }
 })
 
 export default router

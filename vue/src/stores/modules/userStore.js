@@ -1,7 +1,7 @@
 import {defineStore} from "pinia";
 import {getToken, removeToken, setToken} from "@/utils/auth.js";
 import {getInfo, login, logout} from "@/api/login.js";
-import defaultAvatar from '@/assets/images/profile.jpg'
+import defaultAvatar from '@/assets/images/profile-default.svg'
 
 const useUserStore = defineStore(
     'user', //这里全局必须唯一

@@ -4,7 +4,7 @@
     <el-header style="background-color: #fff;height: 50px; display: flex;
                     position: fixed;left: 0;right: 0;box-shadow: 0 1px 4px rgba(0,23,45,0.08)">
       <div style="display: flex; align-items: center">
-        <img :src="logo" alt="" style="width: 40px; height: 40px;margin-right: 12px">
+        <span style="width: 40px; height: 40px; margin-right: 12px; border-radius: 8px; background: #409eff; color: #fff; display: grid; place-items: center; font-weight: bold">F</span>
         <span style="font-weight: bold; font-size: 28px">后台管理端</span>
       </div>
 
@@ -45,17 +45,22 @@
     <main style="margin-left: 240px;position: relative;top: 50px">
       <AppMain/>
     </main>
+
+    <!-- 侧边栏 -->
+    <el-aside style="width: 240px;position: fixed;top: 51px;bottom: 0">
+      <SideBar/>
+    </el-aside>
   </div>
 </template>
 
 <script setup>
-import logo from '@/assets/logo/logo.png'
 import {onMounted, ref, watch} from "vue";
 import {useRoute} from "vue-router";
 import useUserStore from "@/stores/modules/userStore.js";
 import {ElMessage, ElMessageBox} from "element-plus";
 import {ArrowDown} from "@element-plus/icons-vue";
-import AppMain from "@/views/layout/components/AppMain.vue";
+import AppMain from "@/views/layout/componments/AppMain.vue";
+import SideBar from './componments/Sidebar'
 
 //用户状态信息
 const userStore = useUserStore()

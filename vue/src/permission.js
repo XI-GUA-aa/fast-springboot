@@ -2,6 +2,7 @@
 import router from './router'
 import useUserStore from "@/stores/modules/userStore.js";
 import {isReLogin} from "@/utils/request.js";
+import {getToken} from "@/utils/auth.js";
 import {ElMessage} from "element-plus";
 //白名单定义不需要登录就可以访问的路由
 const whiteList = ['/login', '/register']
@@ -15,7 +16,7 @@ const isWhiteList = (psth)=>{
 router.beforeEach((to, from, next)=>{
 
     //先检查用户是否有token
-    if(getToekn()){
+    if(getToken()){
         //说明已经登录
         if(to.path === '/login' || to.path === '/register'){
             //已经登陆还要登录，直接跳转首页
