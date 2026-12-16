@@ -28,6 +28,16 @@ export function selectUserList(query){
         params: query
     })
 }
+
+//根据用户id查询用户信息
+export function selectUserByUserId(userId){
+    return request({
+        url: '/system/user/selectUserByUserId/' + userId,
+        method: 'get',
+
+    })
+}
+
 //新增用户
 export function insertUser(data){
     return request({
@@ -36,3 +46,16 @@ export function insertUser(data){
         params: data
     })
 }
+
+/**
+ * 修改用户
+ */
+export function updateUser(data){
+    return request({
+        url: '/system/user/updateUser',
+        method: 'put',
+        params: data
+    })
+}
+
+

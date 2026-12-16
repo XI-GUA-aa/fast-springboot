@@ -17,7 +17,7 @@
         <el-button type="primary" plain icon="Plus" @click="handleInsert">新增</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="success" plain icon="Edit" @click="">修改</el-button>
+        <el-button :disabled="single" type="success" plain icon="Edit" @click="handleUpdate">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" @click="">删除</el-button>
@@ -42,8 +42,10 @@
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" width="200">
-        <el-button link type="primary" icon="Edit" @click="">修改</el-button>
+        <template #default="scope">
+        <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)">修改</el-button>
         <el-button link type="danger" icon="Delete" @click="">删除</el-button>
+        </template>
       </el-table-column>
     </el-table>
 
@@ -82,7 +84,7 @@
 
 <script setup>
 import {onMounted, ref} from "vue";
-import {insertUser, selectUserList} from "@/api/system/user.js";
+import {insertUser, selectUserByUserId, selectUserList, updateUser} from "@/api/system/user.js";
 
 //默认头像
 import defaultAvatar from '@/assets/images/profile.jpg'
@@ -134,10 +136,15 @@ const submitForm = () => {
   userRef.value.validate(valid => {
     if (valid) {
       if (form.value.userId != null) {
-        //调用修改api
+        updateUser(form.value).then(res=>{
+          ElMessage.success('修改成功')
+          open.value = false
+          getList()
+        })
+
       } else {
         insertUser(form.value).then(res=>{
-          ElMessage.success(新增成功)
+          ElMessage.success('新增成功')
           open.value = false
           getList()
 
@@ -188,6 +195,16 @@ const handleSelectionChange = (selection) => {
   ids.value = selection.map(item => item.userId)
   single.value = selection.length != 1
   multple.value = !selection.length
+}
+
+//修改按钮
+const handleUpdate = (row) =>{
+  const  userId = row.userId || ids.value
+  selectUserByUserId(userId).then(res=>{
+    form.value = res.data
+    open.value = true
+    title.value = '修改用户'
+  })
 }
 
 //搜索按钮

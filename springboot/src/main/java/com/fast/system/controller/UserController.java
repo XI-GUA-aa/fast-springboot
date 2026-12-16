@@ -7,6 +7,7 @@ import com.fast.system.service.IUserService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.PublicKey;
 import java.util.List;
 
 /**
@@ -28,10 +29,17 @@ public class UserController extends BaseController {
 
         return  getDataTable(list);
 
-
-
-
     }
+    /**
+     * 根据用户id查询用户信息
+     */
+    @GetMapping("/selectUserByUserId/{userId}")
+    public AjaxResult selectUserByUserId(@PathVariable Long userId){
+        User user = userService.selectUserById(userId);
+        return success(user);
+    }
+
+
     /**
      * 新增用户
      */
@@ -39,4 +47,15 @@ public class UserController extends BaseController {
     public AjaxResult insertUser(@RequestBody User user) {
         return toAjax(userService.insertUser(user));
     }
+
+    /**
+     * 修改用户
+     */
+    @PutMapping("/updateUser")
+    public AjaxResult updateUser(@RequestBody User user){
+        return toAjax(userService.updateUser(user));
+    }
+
+
+
 }
