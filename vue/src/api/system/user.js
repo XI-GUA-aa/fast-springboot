@@ -28,3 +28,11 @@ export function selectUserList(query){
         params: query
     })
 }
+//新增用户
+export function insertUser(data){
+    return request({
+        url: '/system/user/insertUser',
+        method: 'post',
+        params: data
+    })
+}

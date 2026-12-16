@@ -49,4 +49,11 @@ public interface IUserService {
      * @return 用户列表数据
      */
     List<User> selectUserList(User user);
+
+    /**
+     * 新增用户
+     * @param user 表单数据
+     * @return 是否新增成功
+     */
+    int insertUser(User user);
 }

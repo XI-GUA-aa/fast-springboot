@@ -70,4 +70,14 @@ public class userServiceImpl implements IUserService {
     public List<User> selectUserList(User user) {
         return userMapper.selectUserList(user);
     }
+
+    /**
+     * 新增用户
+     * @param user 表单数据
+     * @return
+     */
+    @Override
+    public int insertUser(User user) {
+        return userMapper.insertUser(user);
+    }
 }

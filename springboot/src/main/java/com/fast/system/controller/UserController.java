@@ -1,12 +1,11 @@
 package com.fast.system.controller;
 
+import com.fast.system.domain.AjaxResult;
 import com.fast.system.domain.TableDataInfo;
 import com.fast.system.domain.User;
 import com.fast.system.service.IUserService;
 import jakarta.annotation.Resource;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -32,5 +31,12 @@ public class UserController extends BaseController {
 
 
 
+    }
+    /**
+     * 新增用户
+     */
+    @PostMapping("/insertUser")
+    public AjaxResult insertUser(@RequestBody User user) {
+        return toAjax(userService.insertUser(user));
     }
 }
