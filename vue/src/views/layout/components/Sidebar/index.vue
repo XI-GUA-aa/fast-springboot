@@ -1,7 +1,7 @@
 <template>
   <el-scrollbar>
     <el-menu :default-active="activeMenu" class="sidebar-menu">
-      <Sidebaritem v-for="(route,index) in sidebarRouter" :key="route.path + index" :item="route" :base-path="route.path"></Sidebaritem>
+      <Sidebaritem v-for="(route,index) in sidebarRouter" :key="route.path + index" :item="route" base-path=""></Sidebaritem>
     </el-menu>
   </el-scrollbar>
 
@@ -11,7 +11,7 @@
 //计算当前应该高亮哪个菜单项
 import {computed, ref} from "vue";
 import {useRoute} from "vue-router";
-import Sidebaritem from "@/views/layout/componments/Sidebar/Sidebaritem.vue";
+import Sidebaritem from "@/views/layout/components/Sidebar/Sidebaritem.vue";
 
 const  route = useRoute()
 

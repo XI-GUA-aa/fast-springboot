@@ -114,7 +114,7 @@ service.interceptors.response.use(
 
         //从响应数据中取出业务状态码和提示消息
         const code = res.data.code || 200
-        const msg = res.data.msg || '操作失败'
+        const msg = res.data.message || res.data.msg || '请求失败'
 
         //根据不同的状态码进行不同的处理
         if (code === 401) {
@@ -144,7 +144,7 @@ service.interceptors.response.use(
         const errMap = {
             'Network Error': '后端接口连接异常', //网络断了
             'timeout': '系统接口请求超时',
-            'Request failed with status code': '系统接口' + message.substr(message,length - 3) + '异常'
+            'Request failed with status code': '系统接口' + message.substring(message.length - 3) + '异常'
         }
 
         //3.遍历错误映射表, 匹配错误信息

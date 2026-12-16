@@ -2,6 +2,8 @@ package com.fast.system.service;
 
 import com.fast.system.domain.User;
 
+import java.util.List;
+
 /**
  * 用户service接口
  * 通过用户名查询用户
@@ -40,4 +42,11 @@ public interface IUserService {
      * @return 是否成功
      */
     int resetPwd(Long userId, String newPwd);
+
+    /**
+     *查询用户列表
+     * @param user 查询参数
+     * @return 用户列表数据
+     */
+    List<User> selectUserList(User user);
 }

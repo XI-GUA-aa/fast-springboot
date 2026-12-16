@@ -5,6 +5,31 @@ import Layout from '@/views/layout'
 //路由配置
 export const constantRouters = [
   {
+    path: '/system',
+    component: Layout,
+    redirect: '/system/user',
+    children: [
+      {
+        path: 'user',
+        component: () => import('@/views/system/user/index.vue'),
+        name: 'SystemUser',
+        meta: { title: '用户管理' },
+      },
+      {
+        path: 'role',
+        component: () => import('@/views/system/role/index.vue'),
+        name: 'SystemRole',
+        meta: { title: '角色管理' },
+      },
+      {
+        path: 'menu',
+        component: () => import('@/views/system/menu/index.vue'),
+        name: 'SystemMenu',
+        meta: { title: '菜单管理' },
+      },
+    ],
+  },
+  {
     path: '/login',
     component: () => import('@/views/login'),
     hidden: true
@@ -25,24 +50,6 @@ export const constantRouters = [
         component: () => import('@/views/system/index'),
         name: 'Index',
         meta: {title: '首页'}
-      },
-    ]
-  },
-  {
-    path: '/system',
-    component: Layout,
-    children: [
-      {
-        path: 'user',
-        component: () => import('@/views/system/user/index'),
-      },
-      {
-        path: 'role',
-        component: () => import('@/views/system/role/index'),
-      },
-      {
-        path: 'menu',
-        component: () => import('@/views/system/menu/index'),
       },
     ]
   },

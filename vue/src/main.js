@@ -1,5 +1,4 @@
 import { createApp } from 'vue'
-import { createPinia } from 'pinia'
 import store from './stores'
 import '@/assets/styles/all.css'
 
@@ -14,6 +13,8 @@ import router from './router'
 //引入路由守卫
 import './permission'
 
+import Pagination from '@/components/Pagination'
+
 import VxeUIBase from 'vxe-pc-ui'
 import  'vxe-pc-ui/es/style.css'
 
@@ -21,11 +22,8 @@ import SvgIcon from '@/components/SvgIcon'
 import 'virtual:svg-icons-register'
 
 const app = createApp(App)
-
-app.use(createPinia())
-app.use(router)
-app.use(ElementPlus)
 app.use(store)
+app.use(router)
 app.use(VxeUIBase)
 
 //遍历ElementPlus的所有图标, 并且全部注册
@@ -39,5 +37,6 @@ app.use(ElementPlus, {
     //本地化配置: 设置为中文
     locale: zhCn,
 })
+app.component('Pagination', Pagination)
 
 app.mount('#app')

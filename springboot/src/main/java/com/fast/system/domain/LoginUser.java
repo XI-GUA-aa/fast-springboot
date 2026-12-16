@@ -20,7 +20,7 @@ public class LoginUser implements UserDetails {
     //用户id唯一标识
     private long userId;
     //用户登录的时间戳
-    private Long liginTime;
+    private Long loginTime;
     //国企时间
     private Long expireTime;
 
@@ -37,7 +37,7 @@ public class LoginUser implements UserDetails {
      */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return null;
+        return List.of();
     }
 
     /**

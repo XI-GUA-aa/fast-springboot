@@ -8,9 +8,9 @@ import {ElMessage} from "element-plus";
 const whiteList = ['/login', '/register']
 
 //判断路径是否在白名单中
-const isWhiteList = (psth)=>{
+const isWhiteList = (path)=>{
     //在白名单直接放行
-    return whiteList.includes(psth)
+    return whiteList.includes(path)
 }
 //全局路由守卫，每次路由跳转前都会执行这个函数
 router.beforeEach((to, from, next)=>{
@@ -41,7 +41,7 @@ router.beforeEach((to, from, next)=>{
                     next({path:to.path})
                 }).catch(err=>{
                     //调用退出登录
-                    useUserStore().logout().then(()=>{
+                    useUserStore().logOut().then(()=>{
                         ElMessage.error(err)
                         next({path: '/login'})
                     })

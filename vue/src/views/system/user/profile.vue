@@ -82,7 +82,7 @@ import {getInfo} from "@/api/login.js";
 import {getToken} from "@/utils/auth.js";
 import {ElMessage} from "element-plus";
 import {VxeModal} from 'vxe-pc-ui'
-import {updatePwd} from "@/api/system/user.js";
+import {updateProfile, updatePwd} from "@/api/system/user.js";
 
 //修改基本资料表单实例
 const userRef = ref()
@@ -122,7 +122,12 @@ const editPassword = () => {
 const submitUserInfo = () => {
   userRef.value.validate(valid => {
     if (valid) {
-      ElMessage.success('修改成功')
+      updateProfile(form.value).then(() => {
+        state.user = {...state.user, ...form.value}
+        userStore.name = form.value.userName
+        userInfoOpen.value = false
+        ElMessage.success('修改成功')
+      })
     }
   })
 }

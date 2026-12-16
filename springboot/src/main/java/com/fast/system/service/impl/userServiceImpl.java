@@ -6,6 +6,8 @@ import com.fast.system.service.IUserService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 /**
  * 用户 Service 实现类，负责实现用户相关的业务逻辑。
  */
@@ -62,5 +64,10 @@ public class userServiceImpl implements IUserService {
     @Override
     public int resetPwd(Long userId, String newPwd) {
         return userMapper.resetPwd(userId, newPwd);
+    }
+
+    @Override
+    public List<User> selectUserList(User user) {
+        return userMapper.selectUserList(user);
     }
 }

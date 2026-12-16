@@ -8,8 +8,8 @@
         </div>
 
         <el-form :model="registerForm" ref="registerRef" :rules="rules">
-          <el-form-item prop="userName">
-            <el-input v-model="registerForm.userName" size="large" placeholder="请输入用户名"/>
+          <el-form-item prop="username">
+            <el-input v-model="registerForm.username" size="large" placeholder="请输入用户名"/>
           </el-form-item>
           <el-form-item prop="password">
             <el-input show-password v-model="registerForm.password" size="large" placeholder="请输入密码"/>
@@ -48,7 +48,7 @@ const registerRef = ref()
 
 //表单参数
 const registerForm = ref({
-  userName: null,
+  username: null,
   password: null,
   confirmPassword: null
 })
@@ -64,7 +64,7 @@ const equalToPassword = (rule, value, callback) => {
 
 //表单校验
 const rules = ref({
-  userName: [
+  username: [
     { required: true, message: '请输入用户名', trigger: 'blur' }
   ],
   password: [
@@ -87,7 +87,7 @@ const handleRegister = () => {
       loading.value = true
       //调用注册接口
       register(registerForm.value).then(res => {
-        ElMessage.success('恭喜你, 你的账号' + registerForm.value.userName + "注册成功")
+        ElMessage.success('恭喜你, 你的账号' + registerForm.value.username + "注册成功")
         router.push('/login')
       }).catch(() => {
         loading.value = false

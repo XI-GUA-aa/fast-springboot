@@ -4,6 +4,8 @@ import com.fast.system.domain.User;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import java.util.List;
+
 /**
  * 用户Mapper
  * 作用是 1.告诉mybatis这是一个Mapper接口 2.mybatis会自动为这个接口生成代理实现类 3.SpringBoor启动时候会自动扫描@Mapper注释的接口，并注册成为bean
@@ -30,7 +32,7 @@ public interface UserMapper {
      * @param avatar
      * @return
      */
-    int updateUserAvatar(long userId, String avatar);
+    int updateUserAvatar(@Param("userId") long userId, @Param("avatar") String avatar);
 
     int updateUser(User user);
 
@@ -40,5 +42,12 @@ public interface UserMapper {
      * @param newPwd 要修改成的密码
      * @return 是否成功
      */
-    int resetPwd(Long userId, String newPwd);
+    int resetPwd(@Param("userId") Long userId, @Param("newPwd") String newPwd);
+
+    /**
+     * 查询用户数据
+     * @param user
+     * @return
+     */
+    List<User> selectUserList(User user);
 }

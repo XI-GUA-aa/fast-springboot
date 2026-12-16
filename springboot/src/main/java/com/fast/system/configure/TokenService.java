@@ -67,7 +67,7 @@ public class TokenService {
 
         //更新用户信息中的时间字段
         loginUser.setExpireTime(expirationTime);
-        loginUser.setLiginTime(now);
+        loginUser.setLoginTime(now);
 
         //准备JWT的声明数据
         HashMap<String, Object> claims = new HashMap<>();

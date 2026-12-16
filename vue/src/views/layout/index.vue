@@ -59,8 +59,8 @@ import {useRoute} from "vue-router";
 import useUserStore from "@/stores/modules/userStore.js";
 import {ElMessage, ElMessageBox} from "element-plus";
 import {ArrowDown} from "@element-plus/icons-vue";
-import AppMain from "@/views/layout/componments/AppMain.vue";
-import SideBar from './componments/Sidebar'
+import AppMain from "@/views/layout/components/AppMain.vue";
+import SideBar from './components/Sidebar'
 
 //用户状态信息
 const userStore = useUserStore()
@@ -100,7 +100,7 @@ const isDashboard = (route) => {
 const getBread = () => {
   //1.从当前的路由匹配数组中过滤出需要显示的面包屑
   const matched = route.matched.filter(item => {
-    item.meta && item.meta.title
+    return item.meta && item.meta.title
   })
 
   //2.如果不是首页, 就在最前面添加首页项

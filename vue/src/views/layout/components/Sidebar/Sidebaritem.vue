@@ -23,14 +23,14 @@
         </span>
       </template>
       <!--递归渲染子菜单项-->
-      <Sidebaritem :item="child" v-for="child in item.children" :key="child.path" :base-path="resolvePath(child.path)" is-next/>
+      <Sidebaritem :item="child" v-for="child in item.children" :key="child.path" :base-path="resolvePath(item.path)" is-next/>
     </el-sub-menu>
   </div>
 </template>
 
 <script setup>
 import {computed} from "vue";
-import AppLink from "@/views/layout/componments/Sidebar/appLink.vue";
+import AppLink from "@/views/layout/components/Sidebar/appLink.vue";
 import SvgIcon from "@/components/SvgIcon/index.vue";
 
 const props = defineProps({
@@ -78,14 +78,17 @@ const shouldShowSingleItem = computed(() => {
     && !props.item.alwaysShow
 })
 
-const singleItemPath = computed(() => resolvePath(onlyOneChild.value.path))
+const singleItemPath = computed(() => {
+  const childPath = onlyOneChild.value.path
+  return resolvePath(childPath || props.item.path)
+})
 
 //解析并拼接路由路径，处理特殊情况
 const resolvePath = (routePath) =>{
   //拼接基础路径和相对路径
-  const fullPath = props.basePath + '/' + routePath
-  if(!fullPath) return fullPath
-  return fullPath.replace('//','/').replace(/\$/,'')
+  if (!routePath) return props.basePath || '/'
+  if (routePath.startsWith('/')) return routePath
+  return `${props.basePath}/${routePath}`.replace(/\/+/g, '/')
 }
 </script>
 
