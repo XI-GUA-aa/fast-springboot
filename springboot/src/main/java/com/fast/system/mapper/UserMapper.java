@@ -50,4 +50,11 @@ public interface UserMapper {
      * @return
      */
     List<User> selectUserList(User user);
+
+    /**
+     * 删除用户
+     * @param userIds
+     * @return
+     */
+    int deleteUserByUserIds(@Param("userIds") Long[] userIds);
 }

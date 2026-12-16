@@ -56,6 +56,15 @@ public class UserController extends BaseController {
         return toAjax(userService.updateUser(user));
     }
 
+    /**
+     * 删除用户
+     */
+    @DeleteMapping("/deleteUserByUserIds/{userIds}")
+    public AjaxResult deleteUserByUserIds(@PathVariable Long[] userIds ){
+        return toAjax(userService.deleteUserByUserIds(userIds));
+    }
+
+
 
 
 }

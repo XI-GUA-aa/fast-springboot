@@ -56,4 +56,11 @@ public interface IUserService {
      * @return 是否新增成功
      */
     int insertUser(User user);
+
+    /**
+     * 删除用户
+     * @param userIds 用户id数组
+     * @return 是否删除成功
+     */
+    int deleteUserByUserIds(Long[] userIds);
 }

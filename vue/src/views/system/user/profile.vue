@@ -21,8 +21,9 @@
       </li>
       <li class="list-group-item">
         性别
-        <div class="pull-right" v-if="state.user.sex === 0">男</div>
-        <div class="pull-right" v-else>女</div>
+        <div class="pull-right" v-if="state.user.sex === 0">女</div>
+        <div class="pull-right" v-else-if="state.user.sex === 1">男</div>
+        <div class="pull-right" v-else>未设置</div>
       </li>
     </ul>
     <div style="margin-top: 20px">

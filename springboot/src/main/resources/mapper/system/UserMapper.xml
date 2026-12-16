@@ -41,6 +41,14 @@
         set password = #{newPwd}
         where user_id = #{userId}
     </update>
+    <!--删除用户-->
+    <delete id="deleteUserByUserIds">
+        delete from user
+        where user_id in
+        <foreach collection="userIds" item="userId" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </delete>
 
     <!--
     select:定义查询语句

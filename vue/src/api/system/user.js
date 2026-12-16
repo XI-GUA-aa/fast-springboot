@@ -43,7 +43,7 @@ export function insertUser(data){
     return request({
         url: '/system/user/insertUser',
         method: 'post',
-        params: data
+        data: data
     })
 }
 
@@ -54,7 +54,18 @@ export function updateUser(data){
     return request({
         url: '/system/user/updateUser',
         method: 'put',
-        params: data
+        data: data
+    })
+}
+
+/**
+ * 删除用户
+ */
+export function deleteUserByUserIds(userIds){
+    return request({
+        url: '/system/user/deleteUserByUserIds/' +  userIds,
+        method: 'delete',
+
     })
 }
 

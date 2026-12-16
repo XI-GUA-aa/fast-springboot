@@ -20,7 +20,7 @@
         <el-button :disabled="single" type="success" plain icon="Edit" @click="handleUpdate">修改</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" @click="">删除</el-button>
+        <el-button :disabled="multiple" type="danger" plain icon="Delete" @click="handleDelete">删除</el-button>
       </el-col>
     </el-row>
 
@@ -44,7 +44,7 @@
       <el-table-column label="操作" align="center" width="200">
         <template #default="scope">
         <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)">修改</el-button>
-        <el-button link type="danger" icon="Delete" @click="">删除</el-button>
+        <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -64,8 +64,8 @@
         </el-form-item>
         <el-form-item label="性别" prop="sex">
           <el-radio-group v-model="form.sex">
-            <el-radio :value="0">男</el-radio>
-            <el-radio :value="1">女</el-radio>
+            <el-radio :value="0">女</el-radio>
+            <el-radio :value="1">男</el-radio>
           </el-radio-group>
         </el-form-item>
         <el-form-item label="密码" prop="password">
@@ -84,13 +84,13 @@
 
 <script setup>
 import {onMounted, ref} from "vue";
-import {insertUser, selectUserByUserId, selectUserList, updateUser} from "@/api/system/user.js";
+import {deleteUserByUserIds, insertUser, selectUserByUserId, selectUserList, updateUser} from "@/api/system/user.js";
 
 //默认头像
-import defaultAvatar from '@/assets/images/profile.jpg'
+import defaultAvatar from '@/assets/images/profile-default.svg'
 import Pagination from "@/components/Pagination/index.vue";
 import {VxeModal} from "vxe-pc-ui";
-import {ElMessage} from "element-plus";
+import {ElMessage, ElMessageBox} from "element-plus";
 
 //表单实例
 const userRef = ref()
@@ -174,7 +174,7 @@ const userList = ref([])
 const single = ref(true)
 
 //当前是否未选中多行
-const multple = ref(true)
+const multiple = ref(true)
 
 //数据总数
 const total = ref(0)
@@ -194,7 +194,7 @@ const ids = ref([])
 const handleSelectionChange = (selection) => {
   ids.value = selection.map(item => item.userId)
   single.value = selection.length != 1
-  multple.value = !selection.length
+  multiple.value = !selection.length
 }
 
 //修改按钮
@@ -205,6 +205,28 @@ const handleUpdate = (row) =>{
     open.value = true
     title.value = '修改用户'
   })
+}
+// 删除按钮
+const handleDelete = (row) => {
+  const userIds = row.userId || ids.value
+
+  ElMessageBox.confirm(
+      '是否确认删除用户？',
+      '系统提示',
+      {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }
+  )
+      .then(() => {
+        // 调用删除 API
+        deleteUserByUserIds(userIds).then(res=>{
+          ElMessage.success('删除成功')
+          getList()
+        })
+
+      })
 }
 
 //搜索按钮

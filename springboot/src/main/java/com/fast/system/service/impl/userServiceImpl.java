@@ -12,7 +12,7 @@ import java.util.List;
  * 用户 Service 实现类，负责实现用户相关的业务逻辑。
  */
 @Service
-public class userServiceImpl implements IUserService {
+public class UserServiceImpl implements IUserService {
 
     /** 注入 MyBatis 用户 Mapper，用于访问用户数据。 */
     @Resource
@@ -79,5 +79,10 @@ public class userServiceImpl implements IUserService {
     @Override
     public int insertUser(User user) {
         return userMapper.insertUser(user);
+    }
+
+    @Override
+    public int deleteUserByUserIds(Long[] userIds) {
+        return userMapper.deleteUserByUserIds(userIds);
     }
 }
