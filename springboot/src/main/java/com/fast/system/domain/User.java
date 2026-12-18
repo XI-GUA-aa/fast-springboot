@@ -33,5 +33,11 @@ public class User {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
+    //角色ID 用于关联角色信息的
+    private Long roleId;
+
+    //角色名称 用于关联查询
+    private String roleName;
+
 
 }

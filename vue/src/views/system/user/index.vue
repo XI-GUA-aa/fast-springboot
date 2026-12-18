@@ -41,6 +41,7 @@
           <el-avatar :size="50" :src="scope.row.avatar ? baseUrl + scope.row.avatar : defaultAvatar"/>
         </template>
       </el-table-column>
+      <el-table-column prop="roleName" label="对应角色" align="center"/>
       <el-table-column label="操作" align="center" width="200">
         <template #default="scope">
         <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)">修改</el-button>
@@ -71,6 +72,18 @@
         <el-form-item label="密码" prop="password">
           <el-input v-model="form.password" placeholder="请输入密码"/>
         </el-form-item>
+        <el-form-item label="对应角色" prop="roleId">
+          <el-select v-model="form.roleId" placeholder="请选择角色" >
+            <el-option
+                v-for="role in roleList"
+                :key="role.roleId"
+                :label="role.roleName"
+                :value="role.roleId">
+
+            </el-option>
+          </el-select>
+        </el-form-item>
+
       </el-form>
       <template #footer>
         <div>
@@ -91,6 +104,7 @@ import defaultAvatar from '@/assets/images/profile-default.svg'
 import Pagination from "@/components/Pagination/index.vue";
 import {VxeModal} from "vxe-pc-ui";
 import {ElMessage, ElMessageBox} from "element-plus";
+import {selectAllRole} from "@/api/system/role.js";
 
 //表单实例
 const userRef = ref()
@@ -106,7 +120,8 @@ const form = ref({
   userId: null,
   userName: null,
   sex: null,
-  password: null
+  password: null,
+  roleId:null
 })
 
 //表单校验
@@ -117,6 +132,9 @@ const rules = ref({
   password: [
     {required: true, message: '请输入密码', trigger: 'blur'}
   ],
+  roleId:[
+    {required:true,message:'请选择角色',trigger:'change'}
+  ]
 })
 
 //新增按钮
@@ -125,7 +143,8 @@ const handleInsert = () => {
     userId: null,
     userName: null,
     sex: null,
-    password: null
+    password: null,
+    roleId:null
   }
   open.value = true
   title.value = '新增用户'
@@ -240,9 +259,16 @@ const resetQuery = () => {
   queryRef.value.resetFields()
   handleQuery()
 }
+//角色列表数据
+const roleList = ref([])
 
 onMounted(() => {
   getList()
+  //查询所有角色列表
+  selectAllRole().then(res=>{
+    roleList.value = res.data
+
+  })
 })
 </script>
 

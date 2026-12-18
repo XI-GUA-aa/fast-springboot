@@ -12,6 +12,8 @@
         <result property="avatar" column="avatar"/>
         <result property="password" column="password"/>
         <result property="createTime" column="create_time"/>
+        <result property="roleId" column="role_id"/>
+        <result property="roleName" column="role_name"/>
     </resultMap>
     <!--更新用户头像-->
     <update id="updateUserAvatar">
@@ -59,25 +61,29 @@
         where user_name = #{userName}
     </select>
     <select id="selectUserById" resultMap="UserResult" parameterType="Long">
-        select user_id,user_name,sex,avatar,password,create_time
-        from user
-        where user_id = #{userId}
+        select u.user_id,u.user_name,u.sex,u.avatar,u.password,u.create_time,ur.role_id,r.role_name
+        from user u
+        left join user_role ur on u.user_id = ur.user_id
+        left join role r on ur.role_id = r.role_id
+        where u.user_id = #{userId}
     </select>
     <!--查询用户列表-->
     <select id="selectUserList" resultMap="UserResult" parameterType="User">
-        select user_id,user_name,sex,avatar,password,create_time
-        from user
+        select u.user_id,u.user_name,u.sex,u.avatar,u.password,u.create_time,ur.role_id,r.role_name
+        from user u
+        left join user_role ur on u.user_id = ur.user_id
+        left join role r on ur.role_id = r.role_id
         <where>
             <if test="userId != null">
-                and user_id = #{userId}
+                and u.user_id = #{userId}
             </if>
             <if test="userName != null and userName != ''">
-                and user_name like concat('%',#{userName},'%')
+                and u.user_name like concat('%',#{userName},'%')
             </if>
         </where>
     </select>
     <!--新增用户-->
-    <insert id="insertUser" parameterType="User">
+    <insert id="insertUser" parameterType="User" useGeneratedKeys="true" keyProperty="userId">
         insert into user
         <trim prefix = "(" suffix = ")" suffixOverrides = "," >
             <if test="userId != null">user_id,</if>
