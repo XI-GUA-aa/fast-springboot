@@ -28,4 +28,11 @@ public interface UserRoleMapper {
      * @param userIds
      */
     int deleteUserRoles(Long[] userIds);
+
+    /**
+     * 根据用户ID查询角色ID
+     * @param userId
+     * @return
+     */
+    Long selectRoleIdByUserId(Long userId);
 }

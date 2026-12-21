@@ -20,11 +20,14 @@ import  'vxe-pc-ui/es/style.css'
 
 import SvgIcon from '@/components/SvgIcon'
 import 'virtual:svg-icons-register'
+import IconSelect from '@/components/IconSelect'
+
 
 const app = createApp(App)
 app.use(store)
 app.use(router)
 app.use(VxeUIBase)
+app.component('IconSelect', IconSelect)
 
 //遍历ElementPlus的所有图标, 并且全部注册
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {

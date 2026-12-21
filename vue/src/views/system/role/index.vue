@@ -53,6 +53,17 @@
         <el-form-item label="角色顺序" prop="roleSort">
           <el-input v-model="form.roleSort" placeholder="请输入角色顺序"/>
         </el-form-item>
+        <el-form-item label="菜单权限">
+          <el-tree
+              style="width: 100%"
+              :data="menuOptions"
+              show-checkbox
+              default-expand-all
+              ref="menuRef"
+              node-key="id"
+              :props="{ label: 'label', children: 'children' }"
+          />
+        </el-form-item>
       </el-form>
       <template #footer>
         <div>
@@ -66,11 +77,15 @@
 </template>
 
 <script setup>
-import {onMounted, ref} from "vue";
-import {deleteRoleByRoleIds, insertRole, selectRoleByRoleId, selectRoleList} from "@/api/system/role.js";
+import {nextTick, onMounted, ref} from "vue";
+import {deleteRoleByRoleIds, insertRole, selectRoleByRoleId, selectRoleList, updateRole} from "@/api/system/role.js";
 import Pagination from "@/components/Pagination/index.vue";
 import {VxeModal} from "vxe-pc-ui";
 import {ElMessage, ElMessageBox} from "element-plus";
+import {selectRoleMenuTree} from "@/api/system/menu.js";
+
+//菜单权限表单实例
+const menuRef = ref()
 
 //表单实例
 const roleRef = ref()
@@ -85,7 +100,8 @@ const open = ref(false)
 const form = ref({
   roleId: null,
   roleName: null,
-  roleSort: null
+  roleSort: null,
+  menuIds: []
 })
 
 //表单校验
@@ -100,13 +116,93 @@ const rules = ref({
 
 //新增按钮
 const handleInsert = () => {
+  if (menuRef.value) {
+    menuRef.value.setCheckedKeys([])
+  }
   form.value = {
     roleId: null,
     roleName: null,
-    roleSort: null
+    roleSort: null,
+    menuIds: []
   }
   open.value = true
   title.value = '新增角色'
+}
+
+//修改按钮
+const handleUpdate = (row) => {
+  if (menuRef.value) {
+    menuRef.value.setCheckedKeys([])
+  }
+  form.value = {
+    roleId: null,
+    roleName: null,
+    roleSort: null,
+    menuIds: []
+  }
+  const roleId = row.roleId || ids.value
+
+  //根据角色ID查询对应菜单树
+  const roleMenu = getRoleMenuTreeSelect(roleId);
+  selectRoleByRoleId(roleId).then(res => {
+    form.value = res.data
+    open.value = true
+    title.value = '修改角色'
+
+    //等待DOM更新完成后执行菜单选中操作
+    nextTick(() => {
+      //等待菜单树数据加载完成
+      roleMenu.then((res) => {
+        //获取该角色已选中的菜单key数组
+        let checkedKeys = res.checkedKeys
+        //遍历所有已选中的菜单key, 在菜单树组件中设置选中状态
+        checkedKeys.forEach((v) => {
+          //针对每个菜单ID, 再次使用nextTick确保菜单树组件完全准备好
+          nextTick(() => {
+            menuRef.value.setChecked(v, true, false)
+          })
+        })
+
+      })
+    })
+
+  })
+}
+
+//菜单树数据
+const menuOptions = ref([])
+
+//根据角色ID查询对应菜单树
+const getRoleMenuTreeSelect = (roleId) => {
+  return selectRoleMenuTree(roleId).then(res => {
+    //重置菜单选项前先清空数组, 防止重复数据
+    menuOptions.value = []
+    //然后再赋值新的菜单树数据
+    menuOptions.value = res.menus
+    return res
+  })
+}
+
+//删除按钮
+const handleDelete = (row) => {
+  console.log(ids.value, '看看ID数组')
+  const roleIds = row.roleId || ids.value
+  ElMessageBox.confirm(
+      '是否确认删除角色?',
+      '系统提示',
+      {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }
+  )
+      .then(() => {
+        //调用删除api
+        deleteRoleByRoleIds(roleIds).then(res => {
+          ElMessage.success('删除成功')
+          getList()
+        })
+      })
 }
 
 //保存按钮
@@ -114,20 +210,35 @@ const submitForm = () => {
   roleRef.value.validate(valid => {
     if (valid) {
       if (form.value.roleId != null) {
-        updataRole(form.value).then(res=>{
+        form.value.menuIds = getMenuAllCheckedKeys()
+        //调用修改api
+        updateRole(form.value).then(res => {
           ElMessage.success('修改成功')
           open.value = false
           getList()
         })
       } else {
-        insertRole(form.value).then(res=>{
-          ElMessage.success("新增成功")
+        //调用新增api
+        insertRole(form.value).then(res => {
+          ElMessage.success('新增成功')
           open.value = false
           getList()
         })
       }
     }
   })
+}
+
+//获取菜单组件中所有被选中的节点
+const getMenuAllCheckedKeys = () => {
+  //全选中的菜单节点
+  let checkedKeys = menuRef.value.getCheckedKeys()
+  //半选中的菜单节点
+  let halfCheckedKeys = menuRef.value.getHalfCheckedKeys()
+  //将半选中的节点合并到已选中的节点列表中
+  checkedKeys.unshift.apply(checkedKeys, halfCheckedKeys)
+  //返回合并后的所有选中节点ID数组
+  return checkedKeys
 }
 
 //已勾选的id数组
@@ -173,37 +284,6 @@ const resetQuery = () => {
   queryRef.value.resetFields()
   handleQuery()
 }
-
-//修改按钮
-const handleUpdate = (row)=>{
-  const roleId = row.roleId || ids.value
-  selectRoleByRoleId(roleId).then(res=>{
-    form.value = res.data
-    open.value = true
-    title.value = '修改角色'
-  })
-}
-
-//删除按钮
-const handleDelete = (row) =>{
-  const roleIds = row.roleId || ids.value
-  ElMessageBox.confirm(
-      '是否删除角色？',
-      '系统提示',{
-        confirmButtonText:'确定',
-        cancelButtonClass:'取消',
-        type:'warning',
-      }
-  )
-      .then(()=>{
-        deleteRoleByRoleIds(roleIds).then(res=>{
-          ElMessage.success("删除成功")
-          getList()
-        })
-      })
-}
-
-//删除按钮
 
 //查询数据
 const getList = () => {
