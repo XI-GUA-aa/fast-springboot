@@ -2,6 +2,7 @@ package com.fast.system.controller;
 
 import com.fast.system.domain.AjaxResult;
 import com.fast.system.domain.Menu;
+import com.fast.system.domain.vo.RouterVo;
 import com.fast.system.service.IMenuService;
 import com.fast.system.utils.SecurityUtils;
 import jakarta.annotation.Resource;
@@ -87,6 +88,28 @@ public class MenuController extends BaseController {
 
         return ajax;
     }
+    /**
+     * 查询前端所需要的菜单下拉树结构
+     */
+    @GetMapping("/selectRoleMenusTree")
+    public AjaxResult selectRoleMenusTree() {
+        List<Menu> menus = menuService.selectMenuList(new Menu(), SecurityUtils.getUserId());
+        //构建前端所需要的下拉树结构
+        return success(menuService.buildMenuTreeSelect(menus));
+    }
+
+    /**
+     * 获取菜单权限，用于菜单动态生成路由
+     */
+    @GetMapping("/getRouters")
+    public AjaxResult getRouters(){
+        //获取当前用户id
+        Long userId = SecurityUtils.getUserId();
+        //查询该用户的菜单树，并且构建成菜单需要的路由格式
+        List<RouterVo> routers = menuService.selectMenuTreeRoutersByUserId(userId);
+        return success(routers);
+    }
+
 
 
 }

@@ -2,6 +2,7 @@ package com.fast.system.service;
 
 import com.fast.system.domain.Menu;
 import com.fast.system.domain.TreeSelect;
+import com.fast.system.domain.vo.RouterVo;
 import jakarta.annotation.Resource;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -60,4 +61,11 @@ public interface IMenuService {
      * @return
      */
     List<TreeSelect> buildMenuTreeSelect(List<Menu> menus);
+
+    /**
+     * 根据用户id查询该用户的菜单树并且构建成前端需要的路由格式
+     * @param userId 用户ID
+     * @return 路由列表
+     */
+    List<RouterVo> selectMenuTreeRoutersByUserId(Long userId);
 }

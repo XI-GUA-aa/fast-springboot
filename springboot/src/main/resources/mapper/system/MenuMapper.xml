@@ -72,6 +72,18 @@
                 and m.menu_name like concat('%', #{menuName} ,'%')
             </if>
         </where>
+        order by m.menu_sort
+    </select>
+    <select id="selectAllMenuList" resultMap="MenuResult" parameterType="Menu">
+        select menu_id, menu_name, parent_id, menu_sort, path, component,
+               menu_type, icon, create_time
+        from menu
+        <where>
+            <if test="menuName != null and menuName != ''">
+                menu_name like concat('%', #{menuName}, '%')
+            </if>
+        </where>
+        order by menu_sort
     </select>
     <!--根据菜单ID查询菜单信息-->
     <select id="selectMenuByMenuId" resultMap="MenuResult" parameterType="Long">

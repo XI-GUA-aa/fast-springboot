@@ -3,13 +3,14 @@ package com.fast.system.service.impl;
 import com.fast.system.constans.RoleIdConstants;
 import com.fast.system.domain.Menu;
 import com.fast.system.domain.TreeSelect;
+import com.fast.system.domain.vo.MetaVo;
+import com.fast.system.domain.vo.RouterVo;
 import com.fast.system.mapper.MenuMapper;
 import com.fast.system.mapper.UserRoleMapper;
 import com.fast.system.service.IMenuService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
-import java.lang.reflect.Array;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -30,8 +31,8 @@ public class MenuServiceImpl implements IMenuService {
         Long roleId = userRoleMapper.selectRoleIdByUserId(userId);
 
         //管理员显示所有菜单那信息
-        if(roleId.equals(RoleIdConstants.ADMIN_ROLE_ID)){
-            return menuMapper.selectMenuListByUserId(menu);
+        if (RoleIdConstants.ADMIN_ROLE_ID.equals(roleId)) {
+            return menuMapper.selectAllMenuList(menu);
         }
             menu.setUserId(userId);
             return menuMapper.selectMenuListByUserId(menu);
@@ -104,6 +105,74 @@ public class MenuServiceImpl implements IMenuService {
     }
 
     /**
+     * 根据用户ID查询该用户的菜单树并且构建成前端需要的路由格式
+     * @param userId 用户ID
+     * @return
+     */
+
+    @Override
+    public List<RouterVo> selectMenuTreeRoutersByUserId(Long userId) {
+        Menu query = new Menu();
+        List<Menu> menus = selectMenuList(query, userId);
+        return buildMenus(buildMenuTree(menus));
+    }
+
+    /**
+     * 将菜单树转换为前端动态路由格式
+     */
+    private List<RouterVo> buildMenus(List<Menu> menus) {
+        List<RouterVo> routers = new ArrayList<>();
+        for (Menu menu : menus) {
+            RouterVo router = new RouterVo();
+            boolean topLevel = Objects.equals(menu.getParentId(), 0L);
+            boolean directory = "M".equals(menu.getMenuType());
+            boolean page = "C".equals(menu.getMenuType());
+
+            String routeName = menu.getPath();
+            if (topLevel && routeName != null) {
+                routeName += "_" + menu.getMenuId();
+            }
+            router.setName(routeName);
+
+            if (topLevel && directory) {
+                String path = menu.getPath();
+                router.setPath(path == null || path.startsWith("/") ? path : "/" + path);
+            } else if (topLevel && page) {
+                router.setPath("/");
+            } else {
+                router.setPath(menu.getPath());
+            }
+
+            String component = menu.getComponent();
+            if (topLevel && directory && (component == null || component.isBlank())) {
+                component = "Layout";
+            } else if (topLevel && page) {
+                component = "Layout";
+            } else if (!topLevel && directory && (component == null || component.isBlank())) {
+                component = "ParentView";
+            }
+            router.setComponent(component);
+
+            router.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon()));
+            List<Menu> children = menu.getChildren();
+            if (children != null && !children.isEmpty() && directory) {
+                router.setAlwaysShow(true);
+                router.setChildren(buildMenus(children));
+            } else if (topLevel && page) {
+                router.setMeta(null);
+                RouterVo child = new RouterVo();
+                child.setName(menu.getPath());
+                child.setPath(menu.getPath());
+                child.setComponent(menu.getComponent());
+                child.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), menu.getPath()));
+                router.setChildren(List.of(child));
+            }
+            routers.add(router);
+        }
+        return routers;
+    }
+
+    /**
      * 构建前端需要的树结构
      */
     public List<Menu> buildMenuTree(List<Menu> menus){
@@ -134,7 +203,7 @@ public class MenuServiceImpl implements IMenuService {
         //查找顶级菜单 父ID为0或者null
         HashSet<Long> addedTopMenuIds = new HashSet<>();
         for(Menu menu:uniqueMenus){
-            if (menu.getParentId() == 0 || menu.getParentId() == null){
+            if (menu.getParentId() == null || Objects.equals(menu.getParentId(), 0L)){
                 if (!addedTopMenuIds.contains(menu.getMenuId())){
                     returnMenus.add(menu);
                     addedTopMenuIds.add(menu.getMenuId());

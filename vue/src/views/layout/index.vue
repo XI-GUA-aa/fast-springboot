@@ -4,7 +4,7 @@
     <el-header style="background-color: #fff;height: 50px; display: flex;
                     position: fixed;left: 0;right: 0;box-shadow: 0 1px 4px rgba(0,23,45,0.08)">
       <div style="display: flex; align-items: center">
-        <span style="width: 40px; height: 40px; margin-right: 12px; border-radius: 8px; background: #409eff; color: #fff; display: grid; place-items: center; font-weight: bold">F</span>
+        <img :src="logo" alt="" style="width: 40px; height: 40px;margin-right: 12px">
         <span style="font-weight: bold; font-size: 28px">后台管理端</span>
       </div>
 
@@ -41,24 +41,28 @@
         </div>
       </div>
     </el-header>
+
     <!-- 主内容区 -->
     <main style="margin-left: 240px;position: relative;top: 50px">
       <AppMain/>
     </main>
 
-    <!-- 侧边栏 -->
-    <el-aside style="width: 240px;position: fixed;top: 51px;bottom: 0">
+    <!-- 侧边菜单栏 -->
+    <el-aside style="width: 240px; position: fixed;top: 51px; bottom: 0">
       <SideBar/>
     </el-aside>
+
   </div>
 </template>
 
 <script setup>
+import logo from '@/assets/logo/logo.png'
 import {onMounted, ref, watch} from "vue";
 import {useRoute} from "vue-router";
 import useUserStore from "@/stores/modules/userStore.js";
 import {ElMessage, ElMessageBox} from "element-plus";
 import {ArrowDown} from "@element-plus/icons-vue";
+import SvgIcon from "@/components/SvgIcon/index.vue";
 import AppMain from "@/views/layout/components/AppMain.vue";
 import SideBar from './components/Sidebar'
 
@@ -91,9 +95,9 @@ const logout = () => {
 
 //判断当前路由是否是首页
 const isDashboard = (route) => {
-  const name = route && route.name
-  if (!name) return false
-  return name.trim() === 'Index'
+  const path = route && route.path
+  if (!path) return false
+  return path === '/' || path === '/index'
 }
 
 //获取面包屑数据
@@ -104,11 +108,13 @@ const getBread = () => {
   })
 
   //2.如果不是首页, 就在最前面添加首页项
-  if (!isDashboard(matched[0])) {
-    matched.unshift({
-      path: '/index',
-      meta: {title: '首页'}
-    })
+  if (matched.length === 0 || !isDashboard(matched[0])) {
+    const homeRoute = {
+      path: '/',
+      meta: {title: '首页'},
+      name: 'Index'
+    }
+    matched.unshift(homeRoute)
   }
 
   //3.更新面包屑数组

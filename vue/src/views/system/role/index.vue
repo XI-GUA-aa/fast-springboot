@@ -82,7 +82,7 @@ import {deleteRoleByRoleIds, insertRole, selectRoleByRoleId, selectRoleList, upd
 import Pagination from "@/components/Pagination/index.vue";
 import {VxeModal} from "vxe-pc-ui";
 import {ElMessage, ElMessageBox} from "element-plus";
-import {selectRoleMenuTree} from "@/api/system/menu.js";
+import {selectRoleMenusTree, selectRoleMenuTree} from "@/api/system/menu.js";
 
 //菜单权限表单实例
 const menuRef = ref()
@@ -125,8 +125,11 @@ const handleInsert = () => {
     roleSort: null,
     menuIds: []
   }
-  open.value = true
-  title.value = '新增角色'
+  selectRoleMenusTree().then(res => {
+    menuOptions.value = res.data
+    open.value = true
+    title.value = '新增角色'
+  })
 }
 
 //修改按钮
@@ -219,6 +222,7 @@ const submitForm = () => {
         })
       } else {
         //调用新增api
+        form.value.menuIds = getMenuAllCheckedKeys()
         insertRole(form.value).then(res => {
           ElMessage.success('新增成功')
           open.value = false

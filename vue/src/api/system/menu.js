@@ -49,3 +49,18 @@ export function selectRoleMenuTree(roleId) {
 
     })
 }
+//查询前端所需要的菜单下拉树结构
+export function selectRoleMenusTree() {
+    return request({
+        url: '/system/menu/selectRoleMenusTree',
+        method: 'get'
+    })
+}
+
+//获取当前用户的菜单权限
+export function getRouters() {
+    return request({
+        url: '/system/menu/getRouters',
+        method: 'get'
+    })
+}

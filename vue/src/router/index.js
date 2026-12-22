@@ -5,31 +5,6 @@ import Layout from '@/views/layout'
 //路由配置
 export const constantRouters = [
   {
-    path: '/system',
-    component: Layout,
-    redirect: '/system/user',
-    children: [
-      {
-        path: 'user',
-        component: () => import('@/views/system/user/index.vue'),
-        name: 'SystemUser',
-        meta: { title: '用户管理' },
-      },
-      {
-        path: 'role',
-        component: () => import('@/views/system/role/index.vue'),
-        name: 'SystemRole',
-        meta: { title: '角色管理' },
-      },
-      {
-        path: 'menu',
-        component: () => import('@/views/system/menu/index.vue'),
-        name: 'SystemMenu',
-        meta: { title: '菜单管理' },
-      },
-    ],
-  },
-  {
     path: '/login',
     component: () => import('@/views/login'),
     hidden: true
@@ -40,18 +15,9 @@ export const constantRouters = [
     hidden: true
   },
   {
-    path: '/',
-    component: Layout,
-    //重定向到路由 'index'
-    redirect: 'index',
-    children: [
-      {
-        path: 'index',
-        component: () => import('@/views/system/index'),
-        name: 'Index',
-        meta: {title: '首页'}
-      },
-    ]
+    path: '/:pathMatch(.*)*',
+    component: () => import('@/views/404'),
+    hidden: true
   },
   {
     path: '/user',
@@ -66,6 +32,24 @@ export const constantRouters = [
       },
     ]
   },
+  {
+    path: '/user',
+    component: () => import('@/views/userPage/index'),
+    redirect: '/user/home',
+    hidden: true,
+    children: [
+      {
+        path: 'home',
+        component: () => import('@/views/userPage/home'),
+        hidden: true,
+      },
+      {
+        path: 'self',
+        component: () => import('@/views/system/user/profile'),
+        hidden: true,
+      }
+    ]
+  }
 ]
 
 //创建路由器实例

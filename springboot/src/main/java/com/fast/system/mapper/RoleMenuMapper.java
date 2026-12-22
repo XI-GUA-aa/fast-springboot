@@ -23,4 +23,11 @@ public interface RoleMenuMapper {
      * @return
      */
     int batchRoleMenu(ArrayList<RoleMenu> roleMenuList);
+
+    /**
+     * 要删除的单个或多个角色id
+     * @param roleIds
+     * @return
+     */
+    int deleteRoleMenuByRoleIds(Long[] roleIds);
 }

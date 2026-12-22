@@ -19,6 +19,9 @@ public interface MenuMapper {
      */
     List<Menu> selectMenuListByUserId(Menu menu);
 
+    /** 查询全部菜单（管理员使用） */
+    List<Menu> selectAllMenuList(Menu menu);
+
     /**
      * 新增菜单
      * @param menu
